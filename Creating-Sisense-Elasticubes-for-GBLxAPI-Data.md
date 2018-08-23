@@ -1,8 +1,6 @@
-# Creating a Sisense Elasticube for GBLxAPI Data
-
 This document will walk you through the process of creating an incremental-building Elasticube to pull all of the GBLxAPI data associated with your organization. Filtering by LRS will take place during Dashboard creation.
 
-## Setup
+# Setup
 
 1. Open Sisense Elasticube Manager and click 'New Elasticube' to enter a name.
 
