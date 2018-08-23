@@ -6,6 +6,6 @@ Here you will find resources to help you along the process of implementing GBLxA
 
 - GBLxAPI Unity API Reference
 
-- Adding GBLxAPI to a Unity Game
+- [[Adding GBLxAPI to a Unity Game|Adding GBLxAPI to a Unity Game]]
 
 - Visualizing GBLxAPI data using Sisense 
