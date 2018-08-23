@@ -2,6 +2,8 @@
 
 Welcome! This document will help you start using GBLxAPI to track learning events in your Unity game.
 
+## Table of Contents
+
 - [Implementing GBLxAPI in a Unity Game](#implementing-gblxapi-in-a-unity-game)
     - [Setup](#setup)
     - [Implementation](#implementation)
