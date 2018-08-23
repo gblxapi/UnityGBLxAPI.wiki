@@ -8,4 +8,4 @@ Here you will find resources to help you along the process of implementing GBLxA
 
 - [[Adding GBLxAPI to a Unity Game|Adding GBLxAPI to a Unity Game]]
 
-- Visualizing GBLxAPI data using Sisense 
+- Creating Sisense Elasticubes for GBLxAPI Data 
