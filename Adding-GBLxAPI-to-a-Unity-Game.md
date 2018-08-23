@@ -2,8 +2,6 @@
 
 Welcome! This document will help you start using GBLxAPI to track learning events in your Unity game.
 
-## Table of Contents
-
 - [Implementing GBLxAPI in a Unity Game](#implementing-gblxapi-in-a-unity-game)
     - [Setup](#setup)
     - [Implementation](#implementation)
@@ -64,7 +62,7 @@ Welcome! This document will help you start using GBLxAPI to track learning event
     GBLXAPI.Instance.debugStatement = true;
     ```
 
-2. Set up your user's UUID. This can be done by calling _GBLXAPI.GenerateActorUUID(string name)_ with a _name_ being a unique identifier for the user.
+2. Set up your user's UUID. This can be done by calling _GBLXAPI.Instance.GenerateActorUUID(string name)_ with a _name_ being a unique identifier for the user.
   
 3. Navigate back to _GBL_Interface.cs_. This is where all of your custom statement code will go by default. Every time you want an event to trigger a statement, you should make a call to a method within this script. Feel free to make other scripts containing statement code, but try to separate GBLxAPI methods from your game methods for clarity. At first, you will only find example statement methods. Populate this script with [statement methods](#writing-a-statement-in-unity) for your game.
 
