@@ -19,7 +19,7 @@ Welcome! This document will help you start using GBLxAPI to track learning event
 
 ## Setup
 
-1. Clone the [GBLxAPI GitHub repository](https://github.com/Dig-ItGames/GBLXAPI-Unity).
+1. Download the GBLxAPI project from the provided link. If you do not have a link, fill out the [beta access form](https://gblxapi.org/unity-xAPI-beta) to receive one.
 2. Copy the _Assets/Scripts/GBLXAPI_ folder from the cloned repository into the Assets folder of the project to which you're adding GBLxAPI. Within this folder, you will interact with the following files:
     - _GBLXAPI.cs_
     - _GBL_Interface.cs_
