@@ -1,4 +1,5 @@
 # GBLxAPI.cs API reference
+#### namespace DIG.GBLXAPI
 - [Public Functions:](#public-functions)
   - [void Init(GblConfig config, int queueDepth = 1000)](#init)
   - [void EnqueueStatement(Statement statement, Action<bool, string> sendCallback = null)](#enqueuestatement)
