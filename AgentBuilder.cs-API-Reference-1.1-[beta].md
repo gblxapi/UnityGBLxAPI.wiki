@@ -2,7 +2,7 @@
 #### namespace DIG.GBLXAPI.Builders
 - [Public Functions:](#public-functions)
   - [static IUUID Start()](#start)
-  - [IHomepage WithUUID(string uuid)](#withuuid)
+  - [IHomePage WithUUID(string uuid)](#withuuid)
   - [IOptional WithHomePage(string homepage)](#withhomepage)
   - [IOptional WithHomePage(Uri homepage)](#withhomepage)
   - [IOptional WithName(string name)](#withname)
