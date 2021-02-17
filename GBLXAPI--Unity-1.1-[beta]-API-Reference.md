@@ -1,30 +1,13 @@
 # GBLxAPI.cs API reference
 
 - [GBLxAPI.cs API reference](#gblxapics-api-reference)
-  - [Public Variables] (#public-variables)
-    - [debugMode](#debugMode)
-  - [Public Properties](#public-properties)
-    - [LrsURL](#lrsurl)
-    - [IsInit](#isinit)
-    - [Configuration](#configuration)
-    - [Timers](#timers)
-    - [StandardsJson](#standardsjson)
-    - [Agent](#agent)
-    - [Verb](#verb)
-    - [Activity](#activity)
-    - [ActivityDefinition](#activitydefinition)
-    - [Context](#context)
-    - [Result](#result)
-    - [Extensions](#extensions)
-    - [ChoiceInteraction](#choiceinteraction)
-    - [Statement](#statement)
   - [Public Functions:](#public-functions)
-    - [void Init(GblConfig config, int queueDepth = 1000)](#init)
+    - [void Init(GblConfig config, int queueDepth = 1000)](#static-void-init(gblconfig-config-int-queuedepth-1000))
     - [void EnqueueStatement(Statement statement, Action<bool, string> sendCallback = null)](#enqueuestatement)
     - [string GetVocabURI(string type, string name)](#getvocaburi)
     - [string GenerateActorUUID(string name)](#generateactoruuid)
 
-## Public Variables:
+## Public Variables
 ### static bool debugMode
 
 ## Public Properties:
@@ -45,16 +28,16 @@
 ### static StatementBuilder.IAgent Statement
 
 ## Public Functions:
-### void Init(GblConfig config, int queueDepth = 1000)
+### static void Init(GblConfig config, int queueDepth = 1000)
   Initializes the GBLXAPI object, configuring it to push to the correct Learning Record Store.
 
-### void EnqueueStatement(Statement statement, Action<bool, string> sendCallback = null)
-  Sends a created statement to the LRS queue.
+### static void EnqueueStatement(Statement statement, Action<bool, string> sendCallback = null)
+  Sends a statement to the LRS queue.
 
-### string GetVocabURI(string type, string name)
+### static string GetVocabURI(string type, string name)
   Gets the URI associated with the vocabulary term specified in _name_.
 
-### string GenerateActorUUID(string name)
+### static string GenerateActorUUID(string name)
   Hashes the passed-in string and creates a hex string to represent the actor with a UUID.
 
 
