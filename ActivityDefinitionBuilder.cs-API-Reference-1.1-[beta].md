@@ -16,7 +16,7 @@
 
 ## Public Functions
 ### Start
-  #### static IUri Start(JObject standardsObject)
+  #### static IType Start(JObject standardsObject)
   Entry point for building an ActivityDefinition object.
 ### WithType
   #### IName WithType(string type)
