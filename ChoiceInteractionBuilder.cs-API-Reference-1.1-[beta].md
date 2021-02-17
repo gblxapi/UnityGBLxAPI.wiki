@@ -1,4 +1,4 @@
-# ActivityBuilder.cs API reference
+# ChoiceInteractionBuilder.cs API reference
 #### namespace DIG.GBLXAPI.Builders
 - [Public Functions:](#public-functions)
   - [static IID Start()](#start)
