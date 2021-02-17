@@ -17,12 +17,12 @@
   Adds an account name to the Agent.
 ### WithHomePage
   #### IOptional WithHomePage(string homepage)
-  Adds a uri homepage to the agent's account.
+  Adds a uri homepage to the Agent's account.
 #### IOptional WithHomePage(Uri homepage)
-  Adds a uri homepage to the agent's account.
+  Adds a uri homepage to the Agent's account.
 ### WithName
   #### IOptional WithName(string name)
-  Adds a name to the agent.
+  Adds a name to the Agent.
 ### Build
   #### Agent Build()
   Creates and returns a new Agent object.
