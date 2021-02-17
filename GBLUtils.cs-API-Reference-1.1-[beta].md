@@ -1,4 +1,5 @@
 # GBLUtils.cs API reference
+#### namespace DIG.GBLXAPI
 - [Public Functions:](#public-functions)
   - [string GetVocabURI(string type, string name)](#getvocaburi)
   - [string GenerateActorUUID(string name)](#generateactoruuid)
