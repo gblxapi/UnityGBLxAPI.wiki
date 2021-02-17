@@ -1,11 +1,10 @@
 # GBLxAPI.cs API reference
 
-- [GBLxAPI.cs API reference](#gblxapics-api-reference)
-  - [Public Functions:](#public-functions)
-    - [void Init(GblConfig config, int queueDepth = 1000)](#static-void-init(gblconfig-config-int-queuedepth-1000))
-    - [void EnqueueStatement(Statement statement, Action<bool, string> sendCallback = null)](#enqueuestatement)
-    - [string GetVocabURI(string type, string name)](#getvocaburi)
-    - [string GenerateActorUUID(string name)](#generateactoruuid)
+- [Public Functions:](#public-functions)
+  - [void Init(GblConfig config, int queueDepth = 1000)](#static-void-init(gblconfig-config-int-queuedepth-1000))
+  - [void EnqueueStatement(Statement statement, Action<bool, string> sendCallback = null)](#enqueuestatement)
+  - [string GetVocabURI(string type, string name)](#getvocaburi)
+  - [string GenerateActorUUID(string name)](#generateactoruuid)
 
 ## Public Variables
 ### static bool debugMode
