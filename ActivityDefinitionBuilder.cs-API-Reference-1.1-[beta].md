@@ -20,34 +20,34 @@
   Entry point for building an ActivityDefinition object.
 ### WithType
   #### IName WithType(string type)
-  Adds a type to the activity's definition. Type is pulled from the standards using _type_ as a key.
+  Adds a type to the ActivityDefinition. Type is pulled from the standards using _type_ as a key.
 ### WithName
   #### IOptional WithName(string name, string language = "en-US")
-  Adds a name in specified language to the definition's name language map.
+  Adds a name in specified language to the ActivityDefinition's name language map.
 ### WithDescription
   #### IOptional WithDescription(string description, string language = "en-US")
-  Adds a description in specified language to the definition's description language map.
+  Adds a description in specified language to the ActivityDefinition's description language map.
 ### WithChoiceInteraction
   #### IOptional WithChoiceInteraction(List\<InteractionComponent\> choices)
-  Adds an interaction to the definition where `interactionType = "choice"`.
+  Adds an interaction to the ActivityDefinition where `interactionType = "choice"`.
 ### WithLikertInteraction
   #### IOptional WithLikertInteraction(List\<InteractionComponent\> scale)
-  Adds an interaction to the definition where `interactionType = "likert"`.
+  Adds an interaction to the ActivityDefinition where `interactionType = "likert"`.
 ### WithMatchingInteraction
   #### IOptional WithMatchingInteraction(List\<InteractionComponent\> sources, List\<InteractionComponent\> targets)
-  Adds an interaction to the definition where `interactionType = "matching"`.
+  Adds an interaction to the ActivityDefinition where `interactionType = "matching"`.
 ### WithPerformanceInteraction
   #### IOptional WithPerformanceInteraction(List\<InteractionComponent\> steps)
-  Adds an interaction to the definition where `interactionType = "performance"`.
+  Adds an interaction to the ActivityDefinition where `interactionType = "performance"`.
 ### WithSequencingInteraction
   #### IOptional WithSequencingInteraction(List\<InteractionComponent\> sequence)
-  Adds an interaction to the definition where `interactionType = "sequencing"`.
+  Adds an interaction to the ActivityDefinition where `interactionType = "sequencing"`.
 ### WithResponses
   #### IOptional WithResponses(List\<string\> responses)
-  Adds a list of correct response patterns to the definition.
+  Adds a list of correct response patterns to the ActivityDefinition.
 ### WithExtensions
   #### IOptional WithExtensions(TinCan.Extensions extensions)
-  Adds Extensions to the definition.
+  Adds Extensions to the ActivityDefinition.
 ### Build
   #### ActivityDefinition Build()
   Creates and returns a new ActivityDefinition object.
