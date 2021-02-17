@@ -1,6 +1,6 @@
 # GBLxAPI.cs API reference
 - [Public Functions:](#public-functions)
-  - [void Init(GblConfig config, int queueDepth = 1000)](#static-void-init(gblconfig-config-int-queuedepth-1000))
+  - [void Init(GblConfig config, int queueDepth = 1000)](#init)
   - [void EnqueueStatement(Statement statement, Action<bool, string> sendCallback = null)](#enqueuestatement)
 
 ## Public Variables
@@ -24,10 +24,12 @@
 ### static StatementBuilder.IAgent Statement
 
 ## Public Functions
-### static void Init(GblConfig config, int queueDepth = 1000)
+### Init
+  #### static void Init(GblConfig config, int queueDepth = 1000)
   Initializes the GBLXAPI object, configuring it to push to the correct Learning Record Store.
 
-### static void EnqueueStatement(Statement statement, Action<bool, string> sendCallback = null)
+### EnqueueStatement
+  #### static void EnqueueStatement(Statement statement, Action<bool, string> sendCallback = null)
   Sends a statement to the LRS queue.
 
 
