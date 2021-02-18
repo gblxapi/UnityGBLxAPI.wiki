@@ -32,13 +32,14 @@ Welcome! This document will help you start using GBLxAPI to track learning event
 5. Once you have finished making any custom entries, run _GBL_Json_Parser.py_. This script will use the excel files to make two JSON files, _GBLxAPI_Vocab_Default.json_ and _GBLxAPI_Vocab_User.json_. Move these files to the _Assets/Resources/Data_ folder of your Unity project.
      - You will need to have the 'xlrd' and 'jsonmerge' python modules installed. These can easily be installed with pip on MacOS or another package manager on Windows. If you are having trouble installing the packages, consider using these resources to update your Python version ([MacOS](https://docs.python-guide.org/starting/install3/osx/)) ([Windows](https://docs.python-guide.org/starting/install3/win/)) ([Linux](https://docs.python-guide.org/starting/install3/linux/)).
      - (Note: You can make changes to _GBLxAPI_Vocab_User.xlsx_ at any time, just be sure to run the parser and move the files.)
-6. Find _GBLConfig.cs_. Make sure you assign the following 3 variables using the information from your chosen LRS. 
+6. Find _GBLConfig.cs_. Make sure you assign the LRS URL using the information from your chosen LRS. Also assign the LRS username and password in _GBL_Interface.cs_.
     If you are using Learning Locker, this information can be found in the Client card under the Settings/Clients tab. The endpoint is your _lrsURL_, key is your _lrsUser_, and secret is your _lrsPassword_.
 
     ```csharp
-    public static string lrsURL = "[UNIQUE TO YOUR LRS]";
-    public static string lrsUser = "[UNIQUE TO YOUR LRS]";
-    public static string lrsPassword = "[UNIQUE TO YOUR LRS]";
+    public static string LrsURL = "[UNIQUE TO YOUR LRS]"; // In GBLConfig.cs
+
+    public static string lrsUser = "[UNIQUE TO YOUR LRS]"; // In GBL_Interface.cs
+    public static string lrsPassword = "[UNIQUE TO YOUR LRS]"; // In GBL_Interface.cs
     ```
 
     If you leave these variables unassigned, no data will be sent to your LRS.
