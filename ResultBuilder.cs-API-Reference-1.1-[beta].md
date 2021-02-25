@@ -1,48 +1,48 @@
 # ResultBuilder.cs API reference
 #### namespace DIG.GBLXAPI.Builders
 - [Public Functions:](#public-functions)
-  - [static ICompleted Start()](#start)
-  - [ISuccessful WithCompletion(bool completed)](#withcompletion)
-  - [ISuccessful Complete()](#withcompletion)
-  - [ISuccessful Incomplete()](#withcompletion)
-  - [IDuration WithSuccess(bool successful)](#withsuccess)
-  - [IDuration Successful()](#withsuccess)
-  - [IDuration Failed()](#withsuccess)
-  - [IOptional WithDuration(float duration)](#withduration)
-  - [IOptional WithResponse(string response)](#withresponse)
-  - [IOptional WithScore(int? score)](#withscore)
-  - [IOptional WithExtensions(TinCan.Extensions extensions)](#withextensions)
+  - [static ResultBuilder Start()](#start)
+  - [ResultBuilder WithCompletion(bool completed)](#withcompletion)
+  - [ResultBuilder Complete()](#withcompletion)
+  - [ResultBuilder Incomplete()](#withcompletion)
+  - [ResultBuilder WithSuccess(bool successful)](#withsuccess)
+  - [ResultBuilder Successful()](#withsuccess)
+  - [ResultBuilder Failed()](#withsuccess)
+  - [ResultBuilder WithDuration(float duration)](#withduration)
+  - [ResultBuilder WithResponse(string response)](#withresponse)
+  - [ResultBuilder WithScore(int? score)](#withscore)
+  - [ResultBuilder WithExtensions(TinCan.Extensions extensions)](#withextensions)
   - [Result Build()](#build)
 
 ## Public Functions
 ### Start
-  #### static ICompleted Start()
+  #### static ResultBuilder Start()
   Entry point for building a Result object.
 ### WithCompletion
-  #### ISuccessful WithCompletion(bool completed)
+  #### ResultBuilder WithCompletion(bool completed)
   Sets the Result as completed or not
-  #### ISuccessful Complete()
+  #### ResultBuilder Complete()
   Sets the Result's completion to true. Equivalent to `WithCompletion(true)`.
-  #### ISuccessful Incomplete()
+  #### ResultBuilder Incomplete()
   Sets the Result's completion to false. Equivalent to `WithCompletion(false)`.
 ### WithSuccess
-  #### IDuration WithSuccess(bool successful)
+  #### ResultBuilder WithSuccess(bool successful)
   Sets the Result as successful or not.
-  #### IDuration Successful()
+  #### ResultBuilder Successful()
   Sets the Result's success to true. Equivalent to `WithSuccess(true)`.
-  #### ISuccessful Failed()
+  #### ResultBuilder Failed()
   Sets the Result's success to false. Equivalent to `WithSuccess(false)`.
 ### WithDuration
-  #### IOptional WithDuration(float duration)
+  #### ResultBuilder WithDuration(float duration)
   Sets the duration of the Result. Duration is in seconds.
 ### WithResponse
-  #### IOptional WithResponse(string response)
-  Adds a responce to the Result.
+  #### ResultBuilder WithResponse(string response)
+  Adds a response to the Result.
 ### WithScore
-  #### IOptional WithScore(int? score)
+  #### ResultBuilder WithScore(int? score)
   Adds a score to the Result.
 ### WithExtensions
-  #### IOptional WithExtensions(TinCan.Extensions extensions)
+  #### ResultBuilder WithExtensions(TinCan.Extensions extensions)
   Adds Extensions to the Result.
 ### Build
   #### Result Build()
