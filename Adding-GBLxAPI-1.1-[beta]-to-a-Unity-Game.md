@@ -20,7 +20,7 @@ Welcome! This document will help you start using GBLxAPI to track learning event
 ## Setup
 
 1. Download the GBLxAPI project from the provided link. If you do not have a link, fill out the [beta access form](https://gblxapi.org/unity-xAPI-beta) to receive one.
-2. Copy the _Assets/Scripts/GBLXAPI_ folder from the cloned repository into the Assets folder of the project to which you're adding GBLxAPI. Within this folder, you will interact with the following files:
+2. Copy the _Assets/GBLXAPI_ folder from the cloned repository into the Assets folder of the project to which you're adding GBLxAPI. Within this folder, you will interact with the following files:
     - _GBLXAPI.cs_
     - _GBL_Interface.cs_
 3. Copy the _Vocabulary_ folder from the cloned repository into the root folder of the project to which you're adding GBLxAPI. Within this folder, you will interact with the following files:
@@ -32,14 +32,15 @@ Welcome! This document will help you start using GBLxAPI to track learning event
 5. Once you have finished making any custom entries, run _GBL_Json_Parser.py_. This script will use the excel files to make two JSON files, _GBLxAPI_Vocab_Default.json_ and _GBLxAPI_Vocab_User.json_. Move these files to the _Assets/Resources/Data_ folder of your Unity project.
      - You will need to have the 'xlrd' and 'jsonmerge' python modules installed. These can easily be installed with pip on MacOS or another package manager on Windows. If you are having trouble installing the packages, consider using these resources to update your Python version ([MacOS](https://docs.python-guide.org/starting/install3/osx/)) ([Windows](https://docs.python-guide.org/starting/install3/win/)) ([Linux](https://docs.python-guide.org/starting/install3/linux/)).
      - (Note: You can make changes to _GBLxAPI_Vocab_User.xlsx_ at any time, just be sure to run the parser and move the files.)
-6. Find _GBLConfig.cs_. Make sure you assign the LRS URL using the information from your chosen LRS. Also assign the LRS username and password in _GBL_Interface.cs_.
+6. Find _GBLConfig.cs_. Make sure you assign the LRS URL using the information from your chosen LRS. Also assign the LRS username and password.
     If you are using Learning Locker, this information can be found in the Client card under the Settings/Clients tab. The endpoint is your _lrsURL_, key is your _lrsUser_, and secret is your _lrsPassword_.
 
     ```csharp
-    public static string LrsURL = "[UNIQUE TO YOUR LRS]"; // In GBLConfig.cs
+    // In GBLConfig.cs
+    public static string LrsURL = "[UNIQUE TO YOUR LRS]";
 
-    public static string lrsUser = "[UNIQUE TO YOUR LRS]"; // In GBL_Interface.cs
-    public static string lrsPassword = "[UNIQUE TO YOUR LRS]"; // In GBL_Interface.cs
+    public string lrsUser = "[UNIQUE TO YOUR LRS]";
+    public string lrsPassword = "[UNIQUE TO YOUR LRS]";
     ```
 
     If you leave these variables unassigned, no data will be sent to your LRS.
@@ -49,7 +50,7 @@ Welcome! This document will help you start using GBLxAPI to track learning event
 1. Initialize GBLxAPI by making this call:
 
     ```csharp
-    GBLXAPI.Init(new GBLConfig(GBL_Interface.lrsURL, GBL_Interface.lrsUser);
+    GBLXAPI.Init(new GBLConfig());
     ```
 
     If the GBLXAPI is already initialized, Init() will immediately exit without re-initializing.
@@ -85,9 +86,9 @@ Welcome! This document will help you start using GBLxAPI to track learning event
   public static void SendLevelStarted(int level)
   {
       GBLXAPI.Statement
-            .WithAgent(GBLXAPI.Agent
+            .WithActor(GBLXAPI.Agent
                   .WithUUID("Player012345")
-                  .WithHomepage("https://company-site.com/")
+                  .WithHomePage("https://company-site.com/")
                   .Build())
             .WithVerb("started")
             .WithTargetActivity(GBLXAPI.Activity
@@ -107,7 +108,7 @@ Welcome! This document will help you start using GBLxAPI to track learning event
     ```csharp
     GBLXAPI.Agent
         .WithUUID("Player012345"
-        .WithHomepage("https://company-site.com/")
+        .WithHomePage("https://company-site.com/")
         .Build()
     ```
 
@@ -123,7 +124,7 @@ Welcome! This document will help you start using GBLxAPI to track learning event
     }
     ```
 
-2. The next line creates the Verb, in this case "started". The method `Statement.WithVerb(string verb)` will use the JSON files you made during setup to serialize the verb with its corresponding URI. Verbs can also be created through the `GBLXAPI.Verb` builder and passed into `Statement.WithVerb(Verb verb)` as an object.
+2. The next line creates the Verb, in this case "started". The method `Statement.WithVerb(string verb)` will use the JSON files you made during setup to serialize the verb with its corresponding IRI. Verbs can also be created through the `GBLXAPI.Verb` builder and passed into `Statement.WithVerb(Verb verb)` as an object.
 
     ```csharp
     .WithVerb("started");
@@ -166,9 +167,9 @@ Welcome! This document will help you start using GBLxAPI to track learning event
     }
     ```
 
-    Note that this object has 2 URIs. The URI for "type" is determined by the optional method for `Activity.WithType(string type)`, and is serialized using the excel-generated json. Using the `Activity.WithValue(string value)` method allows you to add extra data to the definition's name if more clarity is required.
+    Note that this object has 2 IRIs. The IRI for "type" is determined by the optional method for `Activity.WithType(string type)`, and is serialized using the excel-generated json. Using the `Activity.WithValue(string value)` method allows you to add extra data to the definition's name if more clarity is required.
 
-    The URI for "id" is a custom URI that you will use to uniquely identify your Activity, and is passed through the `Activity.WithID(string id)` method. This id does NOT have to be in the GBLxAPI or xAPI catalogs.
+    The IRI for "id" is a custom IRI that you will use to uniquely identify your Activity, and is passed through the `Activity.WithID(string id)` method. This id does NOT have to be in the GBLxAPI or xAPI catalogs.
 
 4. Statements can also report an optional Result using the `Statement.WithResult(Result result)` method. Since starting a level does not require a result, the method can be left out of the statement creation. [Result Builder Documentation]()
 
@@ -265,18 +266,18 @@ Welcome! This document will help you start using GBLxAPI to track learning event
   // Grouping
   List<Activity> groupingList = new List<Activity>();
   groupingList.Add(GBLXAPI.Activity
-      .WithId("https://company-site/")
+      .WithID("https://company-site/")
       .Build());
   groupingList.Add(GBLXAPI.Activity
-      .WithId("https://game-site/")
+      .WithID("https://game-site/")
       .WithType("serious game")
       .WithValue("Game Title")
       .Build());
 
   // Category
   List<Activity> categoryList = new List<Activity>();
-  categoryList.Add(GBLXAPI.Activity.WithId("https://gblxapi.org/socialstudies").Build());
-  categoryList.Add(GBLXAPI.Activity.WithId("https://gblxapi.org/ela").Build());
+  categoryList.Add(GBLXAPI.Activity.WithID("https://gblxapi.org/socialstudies").Build());
+  categoryList.Add(GBLXAPI.Activity.WithID("https://gblxapi.org/ela").Build());
 
   GBLXAPI.Context
       .WithParents(parentList)
@@ -317,14 +318,14 @@ Welcome! This document will help you start using GBLxAPI to track learning event
 
 ##### Other Context Extensions
 
-Sometimes you will want to track extensions that are not learning standards, such as the number of collectibles a player finds throughout a level, the amount of resources they use, or their progress through the game. To add these miscellaneous extensions, you will use the `TinCan.Extensions.Add(string uri, string value)` method on the built object. In order to get the URI for a given vocabulary term, use `GBLXAPI.GetVocabURI(string type, string name)`.  For example:
+Sometimes you will want to track extensions that are not learning standards, such as the number of collectibles a player finds throughout a level, the amount of resources they use, or their progress through the game. To add these miscellaneous extensions, you will use the `TinCan.Extensions.Add(string uri, string value)` method on the built object. In order to get the IRI for a given vocabulary term, use `GBLXAPI.GetVocabIRI(string type, string name)`.  For example:
 
   ```csharp
   float progress = 0.5f // player's progress throughout game
-  string progressURI = GBLXAPI.GetVocabURI("extension", "progress");
+  string progressIRI = GBLXAPI.GetVocabIRI("extension", "progress");
 
   TinCan.Extensions contextExtensions = new TinCan.Extensions();
-  contextExtensions.Add(progressURI, progress.ToString());
+  contextExtensions.Add(progressIRI, progress.ToString());
   ```
 
 #### Finalizing Context
@@ -358,7 +359,7 @@ Here is an example of a statement that reports a result:
           .Build();
 
       Activity statementObject = GBLXAPI.Activity
-          .WithId("https://company-site/game-site/" + locationNumber)
+          .WithID("https://company-site/game-site/" + locationNumber)
           .WithType("level")
           .WithValue(locationName)
           .Build();
@@ -375,7 +376,7 @@ Here is an example of a statement that reports a result:
       {
           GBLXAPI.Activity.WithId("https://company-site/").Build(),
           GBLXAPI.Activity
-              .WithId("https://company-site/game-site/")
+              .WithID("https://company-site/game-site/")
               .WithType("application")
               .WithValue("Game Title")
               .Build()
@@ -385,7 +386,7 @@ Here is an example of a statement that reports a result:
       Context statementContext = GBLXAPI.Context.WithParents(contextList).Build();
 
       GBLXAPI.Statement
-          .WithAgent(statementActor)
+          .WithActor(statementActor)
           .WithVerb("completed")
           .WithTargetActivity(statementObject)
           .WithContext(statementContext)
@@ -414,7 +415,7 @@ Now here's a more complicated example:
 
       Agent statementActor = GBLXAPI.Agent
           .WithUUID(playerUUID)
-          .WithHomepage("https://company-site/")
+          .WithHomePage("https://company-site/")
           .Build();
 
       // Choose the verb based on if there is a result
@@ -444,7 +445,7 @@ Now here's a more complicated example:
       }
 
       // A URI for the object that is being acted on in this statement
-      string objectId = GBL_Interface.gameURI +
+      string objectId = GBL_Interface.gameIRI +
 	  "/" +
 	  currQuestion.location +
 	  "/" +
@@ -461,7 +462,7 @@ Now here's a more complicated example:
 
       // Pass the object's URI, the type of object it is, the object's name, the current question, the type of question it is (multiple-choice), the correct response(s), and the InteractionComponent that contains all of the choices
       Activity statementObject = GBLXAPI.Activity
-          .WithId(objectId)
+          .WithID(objectId)
           .WithType("question")
           .WithValue(objectValue)
           .WithChoiceInteraction(interaction)
@@ -472,12 +473,12 @@ Now here's a more complicated example:
       {
           GBLXAPI.Activity.WithId("https://company-site/").Build(),
           GBLXAPI.Activity
-              .WithId("https://company-site/game-site/")
+              .WithID("https://company-site/game-site/")
               .WithType("application")
               .WithValue("Game Title")
               .Build(),
           GBLXAPI.Activity
-              .WithId("https://company-site/game-site/" + currQuestion.location + "/" + currQuestion.layer.ToString())
+              .WithID("https://company-site/game-site/" + currQuestion.location + "/" + currQuestion.layer.ToString())
               .WithType("level")
               .WithValue(currQuestion.location + " - Stratum " + currQuestion.layer.ToString())
               .Build()
@@ -486,7 +487,7 @@ Now here's a more complicated example:
       Context statementContext = GBLXAPI.Context.WithParents(contextList).Build();
 
       GBLXAPI.Statement
-          .WithAgent(statementActor)
+          .WithActor(statementActor)
           .WithVerb(questionVerb)
           .WithTargetActivity(statementObject)
           .WithContext(statementContext)
