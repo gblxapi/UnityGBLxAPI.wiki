@@ -2,8 +2,8 @@
 #### namespace DIG.GBLXAPI.Builders
 - [Public Functions:](#public-functions)
   - [static IUri Start(JObject standardsObject)](#start)
-  - [IOptional WithID(string uriString)](#withid)
-  - [IOptional WithID(Uri uri)](#withid)
+  - [IOptional WithID(string iriString)](#withid)
+  - [IOptional WithID(Uri iri)](#withid)
   - [IOptional WithType(string type)](#withtype)
   - [IOptional WithValue(string value)](#withvalue)
   - [IOptional WithDefinition(ActivityDefinition definition)](#withdefinition)
@@ -21,10 +21,10 @@
   #### static IUri Start(JObject standardsObject)
   Entry point for building an Activity object.
 ### WithID
-  #### IOptional WithID(string uriString)
-  Adds a URI id to the Activity
-  #### IOptional WithID(Uri uri)
-  Adds a URI id to the Activity.
+  #### IOptional WithID(string iriString)
+  Adds a IRI id to the Activity
+  #### IOptional WithID(Uri iri)
+  Adds a IRI id to the Activity.
 ### WithType
   #### IOptional WithType(string type)
   Adds a type to the Activity's definition. Type is pulled from the standards using _type_ as a key.
