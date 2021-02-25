@@ -1,7 +1,8 @@
 # AgentBuilder.cs API reference
 #### namespace DIG.GBLXAPI.Builders
 - [Public Functions:](#public-functions)
-  - [static IUUID Start()](#start)
+  - [static IInverseIdentifier Start()](#start)
+  - [IOptional WithMbox(string mboxIRI)](#withmbox)
   - [IHomePage WithUUID(string uuid)](#withuuid)
   - [IOptional WithHomePage(string homepage)](#withhomepage)
   - [IOptional WithHomePage(Uri homepage)](#withhomepage)
@@ -10,8 +11,11 @@
 
 ## Public Functions
 ### Start
-  #### static IUUID Start()
+  #### static IInverseIdentifier Start()
   Entry point for building an Agent object.
+### WithMbox
+  #### IOptional WithMbox(string mboxIRI)
+  Adds an email identifier to the Agent
 ### WithUUID
   #### IHomePage WithUUID(string uuid)
   Adds an account name to the Agent.
