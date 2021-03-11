@@ -2,6 +2,9 @@
 #### namespace DIG.GBLXAPI.Builders
 - [Public Functions:](#public-functions)
   - [static IInverseIdentifier Start()](#start)
+  - [IOptional WithAccount(TinCan.AgentAccount account)](#withaccount)
+  - [IOptional WithAccount(string name, Uri homePage)](#withaccount)
+  - [IOptional WithAccount(string name, string homePage)](#withaccount)
   - [IOptional WithMbox(string mboxIRI)](#withmbox)
   - [IHomePage WithUUID(string uuid)](#withuuid)
   - [IOptional WithHomePage(string homepage)](#withhomepage)
@@ -13,17 +16,14 @@
 ### Start
   #### static IInverseIdentifier Start()
   Entry point for building an Agent object.
+### WithAccount
+  #### IOptional WithAccount(TinCan.AgentAccount account)
+  #### IOptional WithAccount(string name, Uri homePage)
+  #### IOptional WithAccount(string name, string homePage)
+  Adds an account identifier to the agent
 ### WithMbox
   #### IOptional WithMbox(string mboxIRI)
   Adds an email identifier to the Agent
-### WithUUID
-  #### IHomePage WithUUID(string uuid)
-  Adds an account name to the Agent.
-### WithHomePage
-  #### IOptional WithHomePage(string homepage)
-  Adds a uri homepage to the Agent's account.
-#### IOptional WithHomePage(Uri homepage)
-  Adds a uri homepage to the Agent's account.
 ### WithName
   #### IOptional WithName(string name)
   Adds a name to the Agent.
