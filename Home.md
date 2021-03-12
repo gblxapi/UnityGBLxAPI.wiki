@@ -1,6 +1,8 @@
 # GBLxAPI Unity Wiki
 
-Here you will find resources to help you along the process of implementing GBLxAPI in your Unity game, logging actionable data, and visualizing that data using Sisense.
+Here you will find resources to help you along the process of implementing xAPI in your Unity game, logging actionable data to your learning record store.  On March 12th we released version 1.1 for full public access replacing the beta version.
+
+This project was created as part of the GBLxAPI initiative to provide a process for implementing xAPI in K-12 educational product in a uniform manner.  The research project has now been released as an open-source project by Dig-iT! Games. Additional information on the project, including the educational xapi library, can be found at [GBLxAPI.org](https://gblxapi.org) 
 
 ## Articles
 
