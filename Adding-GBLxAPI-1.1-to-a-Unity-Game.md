@@ -19,7 +19,7 @@ Welcome! This document will help you start using GBLxAPI to track learning event
 
 ## Setup
 
-1. Download the GBLxAPI project from this site. Please note the the wiki includes information from the beta version and you should only be using wiki pages that reference 1.1
+1. Download the GBLxAPI project master from this site. Please note the the wiki includes information from the beta version and you should only be using wiki pages that reference 1.1
 2. Copy the _Assets/GBLXAPI_ folder from the cloned repository into the Assets folder of the project to which you're adding GBLxAPI. Within this folder, you will interact with the following files:
     - _GBLXAPI.cs_
     - _GBL_Interface.cs_
@@ -44,6 +44,8 @@ Welcome! This document will help you start using GBLxAPI to track learning event
     ```
 
     If you leave these variables unassigned, no data will be sent to your LRS.
+
+**Known Issue:**  Some users have reported issues using the parser and associated libraries.  This is optional as you can directly modify the json files yourself keeping the same format.  Note these will be overwritten anytime you run the parser in the future.
   
 ## Implementation
 
